@@ -1,21 +1,20 @@
 import { Link } from "react-router";
 
 export default function Header() {
-    const ellie_pic_url = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDxIUNVDcwA4h18GAi93z5PEpc93ztU3ntUXtxjEpX1A&s";
+    const weirdo = "../src/assets/ellies-weirdo.png";
+    const weirdo2 = "../src/assets/ellies-weirdo-2.png";
     return (
         <header className="header">
-            <Link to="/home">
-            <img src={ellie_pic_url} alt="ellie-profile-pic" className="header-logo" />
+            <img src={weirdo} height="150" />
+            <Link to="/home" className="title-link" >
+                <h1 className="title"> Ellie Black's Portfolio </h1>
             </Link>
-            <p> Ellie Black</p>
-            <p> Check out my portfolio! </p>
-
-
+            <img src={weirdo2} height="150" />
 
             {/* <div className="home-header-actions">
             <Link to="/profile" className="home-profile-link">
             </Link>
             </div> */}
         </header>
-    );
+    ); 
 }

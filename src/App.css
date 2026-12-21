@@ -1,5 +1,83 @@
 
-
+/* ----------- HEADER ------------ */
 .header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 
+  border-bottom: black 2px solid;
+  background-color: ;
 }
+
+.title-link {
+  text-decoration: none;
+}
+
+.title {
+  text-decoration: none;
+}
+
+/* ----------- HOME ------------ */
+
+.home-container {
+  background-image: url(./assets/nightsky.jpg);
+  background-size: cover;       
+  background-position: center;  
+  background-repeat: no-repeat; 
+  min-height: 400px;            
+}
+
+.star-container {
+  margin: 10px;
+  list-style: none;
+  display: grid;
+  display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 8px;
+  max-height: 80vh;
+}
+
+/* ------ STAR CONTAINER ------ */
+
+.star-container {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 8px;
+}
+    
+.cartoons-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 4;
+}
+
+.comics-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-row-start: 2;
+}
+
+.game-design-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 7;
+    grid-row-start: 3;
+}
+
+.video-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 5;
+}
+
+.other-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 5;
+    grid-row-start: 6;
+}
+        
