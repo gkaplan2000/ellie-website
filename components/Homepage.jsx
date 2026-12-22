@@ -9,22 +9,23 @@ export default function Homepage() {
     
     return (
         <div className="home-container">
-            <ul className="star-container">
-                <li className="cartoons-star"> 
-                    <motion.img src={star_placeholder} alt= "star link"  width={star_width} whileHover={{ scale: 1.2 }}/>
+            <ul className="star-list">
+                <li className="cartoons-star star-container"> 
+                    <motion.img className="star-image" src={star_placeholder} alt= "star link"  width={star_width} whileHover={{ scale: 1.2 }}/>
                 </li>
-                <li className="comics-star" >
-                    <img src={star_placeholder} alt="star link" width={star_width} />
+                <li className="comics-star star-container" >
+                    <img className="star-image" src={star_placeholder} alt="star link" width={star_width} />
                 </li>
-                <li className="game-design-star">
-                    <img src={star_placeholder} alt="star link"  width={star_width} />
+                <li className="game-design-star star-container">
+                    <img className="star-image" src={star_placeholder} alt="star link"  width={star_width} />
                 </li>
-                <li className="video-star">
-                    <img src={star_placeholder} alt="star link"  width={star_width} />
+                <li className="video-star star-container">
+                    <img  className="star-image"src={star_placeholder} alt="star link"  width={star_width} />
                 </li>
-                <li className="other-star" >
-                    <img src={star_placeholder} alt="star link" width={star_width} />
+                <li className="other-star star-container" >
+                    <img  className="star-image"src={star_placeholder} alt="star link" width={star_width} />
                 </li> 
+                
             </ul>
         </div>
     );

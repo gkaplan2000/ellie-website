@@ -6,7 +6,7 @@ import Homepage from '../components/Homepage.jsx';
 export default function Home() {
 
   return (
-    <div>
+    <div className='home-container'>
       <Header />
       <Homepage />
     </div>

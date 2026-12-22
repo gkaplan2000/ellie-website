@@ -5,16 +5,11 @@ export default function Header() {
     const weirdo2 = "../src/assets/ellies-weirdo-2.png";
     return (
         <header className="header">
-            <img src={weirdo} height="150" />
+            <img className="header-img" src={weirdo} />
             <Link to="/home" className="title-link" >
                 <h1 className="title"> Ellie Black's Portfolio </h1>
             </Link>
-            <img src={weirdo2} height="150" />
-
-            {/* <div className="home-header-actions">
-            <Link to="/profile" className="home-profile-link">
-            </Link>
-            </div> */}
+            <img className="header-img" src={weirdo2} />
         </header>
     ); 
 }
