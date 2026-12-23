@@ -6,25 +6,39 @@ export default function Homepage() {
     const star_placeholder = "../src/assets/star.png";
     const star_width = 200;
 
+    const jitter_animation = {
+        x: [0, -2, 2, -2, 2, 0, 2, -2, 2, -2, 0],
+        y: [0, 2, -2, 2, -2, 0, -2, 2, -2, 2, 0],
+        rotate: [0, -1, 1, -1, 1, 0],
+    };
+    const transition_params = {
+        duration: 0.4,
+        repeat: Infinity,
+        repeatType: "loop",
+        // ease: "linear",
+    };
+
     
     return (
         <div className="home-container">
             <ul className="star-list">
-                <li className="cartoons-star star-container"> 
-                    <motion.img className="star-image" src={star_placeholder} alt= "star link"  width={star_width} whileHover={{ scale: 1.2 }}/>
-                </li>
-                <li className="comics-star star-container" >
+                <motion.li className="cartoons-star star-container" whileHover={{ scale: 1.2 }}> 
+                    <img className="star-image" src={star_placeholder} alt= "star link"  width={star_width} />
+                    <div class="overlay-text">Scale Up</div>
+                </motion.li>
+                <motion.li className="comics-star star-container" whileHover={jitter_animation} transition={transition_params}>
                     <img className="star-image" src={star_placeholder} alt="star link" width={star_width} />
-                </li>
-                <li className="game-design-star star-container">
+                    <div class="overlay-text">Jitter</div>
+                </motion.li>
+                <motion.li className="game-design-star star-container" whileHover={jitter_animation} transition={transition_params}>
                     <img className="star-image" src={star_placeholder} alt="star link"  width={star_width} />
-                </li>
-                <li className="video-star star-container">
+                </motion.li>
+                <motion.li className="video-star star-container" whileHover={jitter_animation} transition={transition_params}>
                     <img  className="star-image"src={star_placeholder} alt="star link"  width={star_width} />
-                </li>
-                <li className="other-star star-container" >
+                </motion.li>
+                <motion.li className="other-star star-container" whileHover={jitter_animation} transition={transition_params}>
                     <img  className="star-image"src={star_placeholder} alt="star link" width={star_width} />
-                </li> 
+                </motion.li> 
                 
             </ul>
         </div>

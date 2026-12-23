@@ -72,6 +72,17 @@ body {
   align-items: center;
 }
 
+.overlay-text {
+  position: relative;
+  top: -63%;
+  /* left: 50%; */
+  /* transform: translate(-50%, -50%); */
+  /* color: white; */
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+}
+
 .star-image {
   max-height: 100%; /* Scales down to fit container, never exceeds original pixel width */
   width: auto;    /* Adjusts height proportionally to prevent distortion */
