@@ -1,5 +1,6 @@
 import Home from "../pages/home.jsx";
 import Cartoons from "../pages/cartoons.jsx";
+
 import { Routes, Route } from "react-router";
 
 function App() {
