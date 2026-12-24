@@ -1,4 +1,4 @@
-// import { Link } from "react-router";
+import { Link } from "react-router";
 import { motion } from "motion/react"; 
 
 export default function Homepage() {
@@ -20,10 +20,11 @@ export default function Homepage() {
     };
 
     return (
-        <div className="home-container">
             <ul className="star-list">
                 <motion.li className="cartoons-star star-container" whileHover={jitter_animation} transition={transition_params}> 
-                    <img className="star-image" src={ellie_star} alt= "star link"  width={star_width} />
+                    <Link to="/cartoons">
+                        <img className="star-image" src={ellie_star} alt= "star link"  width={star_width} />
+                    </Link>
                     <div class="overlay-text">Cartoons</div>
                 </motion.li>
                 <motion.li className="comics-star star-container" whileHover={jitter_animation} transition={transition_params}>
@@ -43,6 +44,5 @@ export default function Homepage() {
                     <div class="overlay-text">Other</div>
                 </motion.li> 
             </ul>
-        </div>
     );
 }
