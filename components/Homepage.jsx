@@ -3,8 +3,9 @@ import { motion } from "motion/react";
 
 export default function Homepage() {
     // const star_placeholder_url = "https://img.magnific.com/free-vector/star-cartoon-style_78370-3904.jpg?semt=ais_hybrid&w=740&q=80";
-    const star_placeholder = "../src/assets/star.png";
-    const star_width = 200;
+    // const star_placeholder = "../src/assets/star.png";
+    const ellie_star = "src/assets/ellie-star.PNG";
+    const star_width = 400;
 
     const jitter_animation = {
         x: [0, -2, 2, -2, 2, 0, 2, -2, 2, -2, 0],
@@ -18,28 +19,29 @@ export default function Homepage() {
         // ease: "linear",
     };
 
-    
     return (
         <div className="home-container">
             <ul className="star-list">
-                <motion.li className="cartoons-star star-container" whileHover={{ scale: 1.2 }}> 
-                    <img className="star-image" src={star_placeholder} alt= "star link"  width={star_width} />
-                    <div class="overlay-text">Scale Up</div>
+                <motion.li className="cartoons-star star-container" whileHover={jitter_animation} transition={transition_params}> 
+                    <img className="star-image" src={ellie_star} alt= "star link"  width={star_width} />
+                    <div class="overlay-text">Cartoons</div>
                 </motion.li>
                 <motion.li className="comics-star star-container" whileHover={jitter_animation} transition={transition_params}>
-                    <img className="star-image" src={star_placeholder} alt="star link" width={star_width} />
-                    <div class="overlay-text">Jitter</div>
+                    <img className="star-image" src={ellie_star} alt="star link" width={star_width} />
+                    <div class="overlay-text">Comics</div>
                 </motion.li>
                 <motion.li className="game-design-star star-container" whileHover={jitter_animation} transition={transition_params}>
-                    <img className="star-image" src={star_placeholder} alt="star link"  width={star_width} />
+                    <img className="star-image" src={ellie_star} alt="star link"  width={star_width} />
+                    <div class="overlay-text">Game Design</div>
                 </motion.li>
                 <motion.li className="video-star star-container" whileHover={jitter_animation} transition={transition_params}>
-                    <img  className="star-image"src={star_placeholder} alt="star link"  width={star_width} />
+                    <img  className="star-image"src={ellie_star} alt="star link"  width={star_width} />
+                    <div class="overlay-text">Video</div>
                 </motion.li>
                 <motion.li className="other-star star-container" whileHover={jitter_animation} transition={transition_params}>
-                    <img  className="star-image"src={star_placeholder} alt="star link" width={star_width} />
+                    <img  className="star-image"src={ellie_star} alt="star link" width={star_width} />
+                    <div class="overlay-text">Other</div>
                 </motion.li> 
-                
             </ul>
         </div>
     );
