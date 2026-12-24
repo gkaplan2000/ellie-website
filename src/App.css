@@ -74,7 +74,7 @@ body {
 
 .overlay-text {
   position: relative;
-  top: -63%;
+  top: -73%;
   /* left: 50%; */
   /* transform: translate(-50%, -50%); */
   /* color: white; */
@@ -84,8 +84,8 @@ body {
 }
 
 .star-image {
-  max-height: 100%; /* Scales down to fit container, never exceeds original pixel width */
-  width: auto;    /* Adjusts height proportionally to prevent distortion */
+  max-width: 130%; /* Scales down to fit container, never exceeds original pixel width */
+  height: auto;    /* Adjusts height proportionally to prevent distortion */
   display: block;  /* Removes extra bottom whitespace common with inline images */
 }
     
@@ -121,4 +121,33 @@ body {
     grid-column-start: 5;
     grid-row-start: 6;
 }
-        
+
+@media (max-width: 767px) {
+  .star-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .star-container {
+    max-width: 100%;
+    height: 18%;
+  }
+
+  .star-image {
+    max-height: 100%; /* Scales down to fit container, never exceeds original pixel width */
+    width: auto;    /* Adjusts height proportionally to prevent distortion */
+    display: block;  /* Removes extra bottom whitespace common with inline images */
+  }
+
+  .overlay-text {
+    position: relative;
+    top: -67%;
+    /* left: 50%; */
+    /* transform: translate(-50%, -50%); */
+    /* color: white; */
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+}

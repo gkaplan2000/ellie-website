@@ -11,10 +11,6 @@ export default function Home() {
       <Homepage />
     </div>
 
-    // <div className="home-page">
-    //   <Header />
-    //   <Homepage />
     //   <Footer />
-    // </div>
   );
 }

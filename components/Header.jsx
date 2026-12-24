@@ -7,7 +7,7 @@ export default function Header() {
         <header className="header">
             <img className="header-img" src={weirdo} />
             <Link to="/home" className="title-link" >
-                <h1 className="title"> Ellie Black's Portfolio </h1>
+                <h1 className="title"> Ellie's Portfolio </h1>
             </Link>
             <img className="header-img" src={weirdo2} />
         </header>
