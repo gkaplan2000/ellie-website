@@ -157,3 +157,47 @@ body {
   }
 
 }
+
+/* ----------- CARTOONS ------------ */
+.cartoon-list {
+  margin: 10px 5%;
+}
+
+.cartoon-img {
+  max-width: 20%;
+  height: auto;
+  margin: 10px;
+
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+}
+
+.cartoon-img-modal {
+  max-width: 80vw;
+  max-height: 80vh;
+  display: block;
+}
+
+
+/* .cartoon-img-modal {
+  max-height: 95%;
+  width: auto;
+} */
+

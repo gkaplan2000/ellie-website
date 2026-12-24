@@ -1,23 +1,43 @@
 // import { motion } from "motion/react"; 
+import { useState } from 'react';
+import Modal from 'react-modal';
+
+// Binds modal to your app root for screen readers
+Modal.setAppElement('#root');  
 
 export default function CartoonGrid() {
+    const [isOpen, setIsOpen] = useState(false);
     const img_placeholder = "src/assets/ellies-weirdo-2.png";
+
+    // let modal_img = "";
+    // const handleClick = (id) => {
+    //   modal_img = ""
+    //   setIsOpen(true);
+    // };
+
+    // () => handleClick(instance.id)
+    
+
+    
     return (
-        <div className="cartoons-list">
-            <img id="myImg" src={img_placeholder} alt="placeholder"/>
-
-            {/* <!-- The Modal --> */}
-            <div id="myModal" className="modal">
-
-                {/* <!-- The Close Button --> */}
-                <span className="close">&times;</span>
-
-                {/* <!-- Modal Content (The Image) --> */}
-                <img className="modal-content" id="img01" />
-
-                {/* <!-- Modal Caption (Image Text) --> */}
-                <div id="caption"></div>
-            </div>
+        <>
+        <div className="cartoon-list">
+            {/* <img className="cartoon-img" onClick={() => handleClick()} id="placeholder" src={img_placeholder} alt="placeholder"/> */}
+            <img className="cartoon-img" onClick={() => setIsOpen(true)} id="placeholder" src={img_placeholder} alt="placeholder"/>
+            
         </div>
+        <Modal 
+            className = "modal-content"
+            isOpen={isOpen} 
+            onRequestClose={() => setIsOpen(false)}
+            contentLabel="Example Modal"
+            overlayClassName="modal-overlay"
+        >
+            <img className="cartoon-img-modal" id="placeholder-modal" src={img_placeholder} alt="placeholder-modal"/>
+            {/* <img className="cartoon-img-modal" id="placeholder-modal" src={modal_img} alt="placeholder-modal"/> */}
+
+        </Modal>
+        </>
+        
     )
 }
