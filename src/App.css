@@ -1,5 +1,124 @@
-
-
-.header {
-
+body {
+  height: 100%;
+  overflow: hidden; /* Completely disables page scrolling */
 }
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* ----------- HEADER ------------ */
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  max-height: 15%;
+
+  border-bottom: black 2px solid;
+  /* background-color: ; */
+}
+
+.title-link {
+  text-decoration: none;
+}
+
+.title {
+  text-decoration: none;
+}
+
+.header-img {
+  width: auto; /* Scales down to fit container, never exceeds original pixel width */
+  max-height: 100%;    /* Adjusts height proportionally to prevent distortion */
+  display: block;  /* Removes extra bottom whitespace common with inline images */
+}
+
+/* ----------- HOME ------------ */
+
+.home-container {
+  background-image: url(./assets/nightsky.jpg);
+  background-size: cover;       
+  background-position: center;  
+  background-repeat: no-repeat; 
+  min-height: 400px;            
+}
+
+.star-list {
+  margin: 10px;
+  padding: 0%;
+  list-style: none;
+  display: grid;
+  display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 8px;
+  max-height: 80vh;
+}
+
+/* ------ STAR CONTAINER ------ */
+
+.star-list {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 8px;
+    padding: 0% 10%;
+}
+
+.star-container {
+  justify-items: center;
+  align-items: center;
+}
+
+.overlay-text {
+  position: relative;
+  top: -63%;
+  /* left: 50%; */
+  /* transform: translate(-50%, -50%); */
+  /* color: white; */
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.star-image {
+  max-height: 100%; /* Scales down to fit container, never exceeds original pixel width */
+  width: auto;    /* Adjusts height proportionally to prevent distortion */
+  display: block;  /* Removes extra bottom whitespace common with inline images */
+}
+    
+.cartoons-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 4;
+}
+
+.comics-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-row-start: 2;
+}
+
+.game-design-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 7;
+    grid-row-start: 3;
+}
+
+.video-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 5;
+}
+
+.other-star {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+    grid-column-start: 5;
+    grid-row-start: 6;
+}
+        
