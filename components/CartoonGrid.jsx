@@ -1,7 +1,7 @@
 // import { motion } from "motion/react"; 
 import { useState } from 'react';
 import Modal from 'react-modal';
-import { apiGet } from '../api/api.js';
+// import { apiGet } from '../api/api.js';
 
 // Binds modal to the app root for screen readers
 Modal.setAppElement('#root');  
@@ -11,8 +11,8 @@ export default function CartoonGrid() {
     const img_placeholder = "src/assets/ellies-weirdo-2.png";
     const img_placeholder_r2 = "https://pub-f90fdc47008d4c558e60473b14ff3625.r2.dev/starman-left.PNG";
 
-    const data = apiGet("/objects");
-    console.log(data);
+    // const data = apiGet("/objects");
+    // console.log(data);
 
     // let modal_img = "";
     // const handleClick = (id) => {

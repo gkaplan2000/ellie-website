@@ -6,7 +6,7 @@ async function request(path, method = "GET") {
   const headers = {};
   headers.Authorization = `Bearer ${token}`;
 //   headers.Origin = `http://localhost:5173`;
-  console.log(headers);
+//   console.log(headers);
 
   const response = await fetch(`${BASE_URL}${path}`, {
     method,
