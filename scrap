@@ -1,0 +1,8 @@
+curl -I -H "Origin: http://localhost:5173" https://api.cloudflare.com/client/v4/accounts/76e86be6b54b6a3ebe7107257f945715/r2/buckets/ellie-cartoons/objects
+
+
+curl "https://api.cloudflare.com/client/v4/accounts/76e86be6b54b6a3ebe7107257f945715/r2/buckets/ellie-cartoons/objects" \
+  -H "Authorization: Bearer cfut_fiaFFNQagnQ4gGoeyBFtNEki67Dfukud2Ry4a5GJa2595a9d"
+
+curl "https://api.cloudflare.com/client/v4/accounts/76e86be6b54b6a3ebe7107257f945715/r2/buckets/ellie-cartoons/objects" \
+-H "Origin: http://localhost:5173" -H "Authorization: Bearer cfut_fiaFFNQagnQ4gGoeyBFtNEki67Dfukud2Ry4a5GJa2595a9d"
