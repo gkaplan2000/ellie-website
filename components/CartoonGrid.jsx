@@ -8,6 +8,7 @@ Modal.setAppElement('#root');
 export default function CartoonGrid() {
     const [isOpen, setIsOpen] = useState(false);
     const img_placeholder = "src/assets/ellies-weirdo-2.png";
+    const img_placeholder_r2 = "https://pub-f90fdc47008d4c558e60473b14ff3625.r2.dev/starman-left.PNG";
 
     // let modal_img = "";
     // const handleClick = (id) => {
@@ -16,15 +17,18 @@ export default function CartoonGrid() {
     // };
 
     // () => handleClick(instance.id)
-    
 
     
     return (
         <>
         <div className="cartoon-list">
+            <div className="img-box">
+
+            </div>
             {/* <img className="cartoon-img" onClick={() => handleClick()} id="placeholder" src={img_placeholder} alt="placeholder"/> */}
             <img className="cartoon-img" onClick={() => setIsOpen(true)} id="placeholder" src={img_placeholder} alt="placeholder"/>
-            
+            <img className="cartoon-img" onClick={() => setIsOpen(true)} id="placeholder" src={img_placeholder_r2} alt="placeholder"/>
+
         </div>
         <Modal 
             className = "modal-content"
