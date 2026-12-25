@@ -25,23 +25,23 @@ export default function Homepage() {
                     <Link to="/cartoons">
                         <img className="star-image" src={ellie_star} alt= "star link"  width={star_width} />
                     </Link>
-                    <div class="overlay-text">Cartoons</div>
+                    <div className="overlay-text">Cartoons</div>
                 </motion.li>
                 <motion.li className="comics-star star-container" whileHover={jitter_animation} transition={transition_params}>
                     <img className="star-image" src={ellie_star} alt="star link" width={star_width} />
-                    <div class="overlay-text">Comics</div>
+                    <div className="overlay-text">Comics</div>
                 </motion.li>
                 <motion.li className="game-design-star star-container" whileHover={jitter_animation} transition={transition_params}>
                     <img className="star-image" src={ellie_star} alt="star link"  width={star_width} />
-                    <div class="overlay-text">Game Design</div>
+                    <div className="overlay-text">Game Design</div>
                 </motion.li>
                 <motion.li className="video-star star-container" whileHover={jitter_animation} transition={transition_params}>
                     <img  className="star-image"src={ellie_star} alt="star link"  width={star_width} />
-                    <div class="overlay-text">Video</div>
+                    <div className="overlay-text">Video</div>
                 </motion.li>
                 <motion.li className="other-star star-container" whileHover={jitter_animation} transition={transition_params}>
                     <img  className="star-image"src={ellie_star} alt="star link" width={star_width} />
-                    <div class="overlay-text">Other</div>
+                    <div className="overlay-text">Other</div>
                 </motion.li> 
             </ul>
     );
