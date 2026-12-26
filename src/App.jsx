@@ -8,9 +8,9 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/ellie-website/" element={<Home />} />
 
-      <Route path="/cartoons" element={<Cartoons />} />
+      <Route path="/ellie-website/cartoons" element={<Cartoons />} />
 
       {/* <Route path="/comics" element={<Comics />} /> */}
 

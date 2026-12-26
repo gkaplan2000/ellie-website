@@ -1,69 +1,85 @@
 // import { motion } from "motion/react"; 
-import { useState } from 'react';
 import Modal from 'react-modal';
+import { useState, useEffect } from 'react';
+
+
 // import { apiGet } from '../api/api.js';
 
 // Binds modal to the app root for screen readers
 Modal.setAppElement('#root');  
 
 export default function CartoonGrid() {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
     const [isOpen, setIsOpen] = useState(false);
+    const [modalImg, setModalImg] = useState(null);
 
-    async function loadJSON() {
-        try {
-            const response = await fetch('../public/data/r2-objects.json');
-            if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
+    const BUCKET_URL = "https://pub-f90fdc47008d4c558e60473b14ff3625.r2.dev/";
+    const img_placeholder = "/ellie-website/src/assets/ellies-weirdo-2.png";
+    // const img_placeholder_r2 = "../src/assets/ellies-weirdo-2.png";
+    const img_placeholder_r2 = "https://pub-f90fdc47008d4c558e60473b14ff3625.r2.dev/starman-left.PNG";
+
+    useEffect(() => {
+
+        async function fetchData() {
+            try {
+                setLoading(true);
+                const response = await fetch('/ellie-website/public/data/response.json');
+                if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+                
+                const result = await response.json();
+                setData(result);
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                setError(err.message);
+                }
+            } finally {
+                setLoading(false);
             }
-            const data = await response.json();
-            console.log(data);
-        } catch (error) {
-            console.error('Error loading JSON:', error);
         }
-    }
 
-    loadJSON();
+        fetchData();
+    }, []); 
 
-    const img_placeholder = "../src/assets/ellies-weirdo-2.png";
-    const img_placeholder_r2 = "../src/assets/ellies-weirdo-2.png";
-    // const list_contents = ;
-    // const img_placeholder_r2 = "https://pub-f90fdc47008d4c558e60473b14ff3625.r2.dev/starman-left.PNG";
+    if (loading) return <p>Loading...</p>;
+    if (error) return <p>Error: {error}</p>;
 
+    // console.log(Array.isArray(img_names));
+    // console.log(img_names[0]);
 
-    // const data = apiGet("/objects");
-    // console.log(data);
+    // let img_links = [];
+    // for (const img_name of img_names){
+    //     img_links.push(`${BUCKET_URL}${img_name}`)
+    // }
 
-    // let modal_img = "";
-    // const handleClick = (id) => {
-    //   modal_img = ""
-    //   setIsOpen(true);
-    // };
+    // console.log(img_links);
+
+    const handleClick = (img_name) => {
+      setModalImg(`${BUCKET_URL}${img_name}`);
+      setIsOpen(true);
+    };
 
     // () => handleClick(instance.id)
 
     return (
         <>
-        <div className="cartoon-list">
-            <div className="img-box">
-
+            <div className="cartoon-list">
+                {data.map((img_name) => (
+                    <div className="img-box" key={`${img_name}`}>
+                        <img className="cartoon-img" onClick={() => handleClick(img_name)} id="placeholder" src={`${BUCKET_URL}${img_name}`} alt={`${img_name}`}/>
+                    </div>
+                ))}
             </div>
-            {/* <img className="cartoon-img" onClick={() => handleClick()} id="placeholder" src={img_placeholder} alt="placeholder"/> */}
-            <img className="cartoon-img" onClick={() => setIsOpen(true)} id="placeholder" src={img_placeholder} alt="placeholder"/>
-            <img className="cartoon-img" onClick={() => setIsOpen(true)} id="placeholder" src={img_placeholder_r2} alt="placeholder"/>
-            <div></div>
-
-        </div>
-        <Modal 
-            className = "modal-content"
-            isOpen={isOpen} 
-            onRequestClose={() => setIsOpen(false)}
-            contentLabel="Example Modal"
-            overlayClassName="modal-overlay"
-        >
-            <img className="cartoon-img-modal" id="placeholder-modal" src={img_placeholder} alt="placeholder-modal"/>
-            {/* <img className="cartoon-img-modal" id="placeholder-modal" src={modal_img} alt="placeholder-modal"/> */}
-
-        </Modal>
+            <Modal 
+                className = "modal-content"
+                isOpen={isOpen} 
+                onRequestClose={() => setIsOpen(false)}
+                contentLabel="Example Modal"
+                overlayClassName="modal-overlay"
+            >
+                <img className="cartoon-img-modal" id="placeholder-modal" src={modalImg} alt="placeholder-modal"/>
+            </Modal>
         </>
         
     )
