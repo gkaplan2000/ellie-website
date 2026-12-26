@@ -1,0 +1,36 @@
+name: Get R2 objects list
+
+on:
+  workflow_dispatch:
+
+
+permissions:
+  contents: write
+  pages: write
+#   id-token: write
+
+jobs:
+  fetch-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Call R2 List Objects API endpoint and save response
+        env:
+          VITE_CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          VITE_CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          VITE_CF_BUCKET_NAME: ${{ secrets.CF_BUCKET_NAME }}
+        run: |
+          curl -sS "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/r2/buckets/${CF_BUCKET_NAME}/objects?per_page=1000" \
+            -H "Authorization: Bearer ${CF_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -o public/data/response.json
+
+      - name: Commit and push file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add public/data/response.json
+          git commit -m "Update API data" || exit 0
+          git push
