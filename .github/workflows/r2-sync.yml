@@ -24,7 +24,7 @@ jobs:
         run: |
           curl -sS "https://api.cloudflare.com/client/v4/accounts/${VITE_CF_ACCOUNT_ID}/r2/buckets/${VITE_CF_BUCKET_NAME}/objects" \
             -H "Authorization: Bearer ${VITE_CF_API_TOKEN}" \
-            | jq .key > public/data/response.json
+            | jq '.result | [.[].key]' > public/data/response.json
             
         # -o public/data/response.json
 
