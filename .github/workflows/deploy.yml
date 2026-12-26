@@ -16,22 +16,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Fetch R2 Object List via Cloudflare REST API
-        env:
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_BUCKET_NAME: ${{ secrets.CF_BUCKET_NAME }}
-        run: |
-          curl -sS "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/r2/buckets/${CF_BUCKET_NAME}/objects?per_page=1000" \
-            -H "Authorization: Bearer ${CF_API_TOKEN}" \
-            -H "Content-Type: application/json" \
-            -o public/data/r2-objects.json
+    #   - name: Fetch R2 Object List via Cloudflare REST API
+    #     env:
+    #       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    #       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+    #       CF_BUCKET_NAME: ${{ secrets.CF_BUCKET_NAME }}
+    #     run: |
+    #       curl -sS "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/r2/buckets/${CF_BUCKET_NAME}/objects?per_page=1000" \
+    #         -H "Authorization: Bearer ${CF_API_TOKEN}" \
+    #         -H "Content-Type: application/json" \
+    #         -o public/data/r2-objects.json
 
-      - name: Upload JSON artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: json-output
-          path: public/data/r2-objects.json
+    #   - name: Upload JSON artifact
+    #     uses: actions/upload-artifact@v4
+    #     with:
+    #       name: json-output
+    #       path: public/data/r2-objects.json
 
       - name: Setup Node
         uses: actions/setup-node@v7
