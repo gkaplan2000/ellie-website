@@ -2,9 +2,6 @@
 import Modal from 'react-modal';
 import { useState, useEffect } from 'react';
 
-
-// import { apiGet } from '../api/api.js';
-
 // Binds modal to the app root for screen readers
 Modal.setAppElement('#root');  
 
@@ -16,16 +13,15 @@ export default function CartoonGrid() {
     const [modalImg, setModalImg] = useState(null);
 
     const BUCKET_URL = "https://pub-f90fdc47008d4c558e60473b14ff3625.r2.dev/";
-    const img_placeholder = "/ellie-website/src/assets/ellies-weirdo-2.png";
-    // const img_placeholder_r2 = "../src/assets/ellies-weirdo-2.png";
-    const img_placeholder_r2 = "https://pub-f90fdc47008d4c558e60473b14ff3625.r2.dev/starman-left.PNG";
+    // const img_placeholder = "/ellie-website/src/assets/ellies-weirdo-2.png";
+    // // const img_placeholder_r2 = "../src/assets/ellies-weirdo-2.png";
+    // const img_placeholder_r2 = "https://pub-f90fdc47008d4c558e60473b14ff3625.r2.dev/starman-left.PNG";
 
     useEffect(() => {
-
         async function fetchData() {
             try {
                 setLoading(true);
-                const response = await fetch('/ellie-website/public/data/response.json');
+                const response = await fetch(`${import.meta.env.BASE_URL}public/data/response.json`);
                 if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
                 
                 const result = await response.json();
@@ -59,8 +55,6 @@ export default function CartoonGrid() {
       setModalImg(`${BUCKET_URL}${img_name}`);
       setIsOpen(true);
     };
-
-    // () => handleClick(instance.id)
 
     return (
         <>

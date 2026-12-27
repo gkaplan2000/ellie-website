@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 export default function Homepage() {
     // const star_placeholder_url = "https://img.magnific.com/free-vector/star-cartoon-style_78370-3904.jpg?semt=ais_hybrid&w=740&q=80";
     // const star_placeholder = "../src/assets/star.png";
-    const ellie_star = "src/assets/ellie-star.PNG";
+    const ellie_star = `${import.meta.env.BASE_URL}src/assets/ellie-star.PNG`;
     const star_width = 400;
 
     const jitter_animation = {
@@ -22,7 +22,7 @@ export default function Homepage() {
     return (
             <ul className="star-list">
                 <motion.li className="cartoons-star star-container" whileHover={jitter_animation} transition={transition_params}> 
-                    <Link to="/ellie-website/cartoons">
+                    <Link to={`${import.meta.env.BASE_URL}cartoons`}>
                         <img className="star-image" src={ellie_star} alt= "star link"  width={star_width} />
                     </Link>
                     <div className="overlay-text">Cartoons</div>
