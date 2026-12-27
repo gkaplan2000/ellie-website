@@ -22,7 +22,7 @@ export default function Homepage() {
     return (
             <ul className="star-list">
                 <motion.li className="cartoons-star star-container" whileHover={jitter_animation} transition={transition_params}> 
-                    <Link to={`/cartoons`}>
+                    <Link to={"/cartoons"}>
                         <img className="star-image" src={ellie_star} alt= "star link"  width={star_width} />
                     </Link>
                     <div className="overlay-text">Cartoons</div>

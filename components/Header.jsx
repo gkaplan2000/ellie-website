@@ -9,7 +9,7 @@ export default function Header() {
     return (
         <header className="header">
             <img className="header-img" src={starman_left} />
-            <Link to={`${import.meta.env.BASE_URL}`} className="title-link" >
+            <Link to={"/"} className="title-link" >
                 <h1 className="title"> Ellie's Portfolio </h1>
             </Link>
             <img className="header-img" src={starman_right} />
