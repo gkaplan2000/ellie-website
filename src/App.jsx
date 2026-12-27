@@ -8,9 +8,9 @@ function App() {
 
   return (
     <Routes>
-      <Route path={`${import.meta.env.BASE_URL}`} element={<Home />} />
+      <Route path={``} element={<Home />} />
 
-      <Route path={`${import.meta.env.BASE_URL}cartoons`} element={<Cartoons />} />
+      <Route path={`cartoons`} element={<Cartoons />} />
 
       {/* <Route path="/comics" element={<Comics />} /> */}
 

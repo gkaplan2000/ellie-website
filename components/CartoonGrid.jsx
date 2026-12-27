@@ -21,7 +21,7 @@ export default function CartoonGrid() {
         async function fetchData() {
             try {
                 setLoading(true);
-                const response = await fetch(`${import.meta.env.BASE_URL}public/data/response.json`);
+                const response = await fetch(`${import.meta.env.BASE_URL}data/response.json`);
                 if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
                 
                 const result = await response.json();
