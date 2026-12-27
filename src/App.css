@@ -161,14 +161,31 @@ body {
 /* ----------- CARTOONS ------------ */
 .cartoon-list {
   margin: 10px 5%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.img-box {
+  border: black solid 2px;
+  flex: 1 1 100px; /* Grow, shrink, and set a 250px minimum target width */
+  height: 200px;
+  object-fit: cover; /* Crops images cleanly instead of stretching them */
+  border-radius: 8px;
+
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically */
 }
 
 .cartoon-img {
-  max-width: 20%;
-  max-height: 50%;
+  /* max-width: 20%; */
+  max-height: 80%;
   height: auto;
   width: auto;
-  
+  /* width: 50%; */
+
   margin: 10px;
 
 }
